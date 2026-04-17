@@ -23,6 +23,9 @@ const days = [
   {
     id:'5',
     title: 'Last 6 Month'
+  },{
+    id:6,
+    title:'A year'
   }
 
 ]
