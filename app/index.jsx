@@ -1,3 +1,4 @@
+import { FontAwesome } from '@expo/vector-icons';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
@@ -21,23 +22,25 @@ const days = [
     title: 'This Month'
   },
   {
-    id:'5',
+    id: '5',
     title: 'Last 6 Month'
-  },{
-    id:6,
-    title:'A year'
+  }, {
+    id: 6,
+    title: 'A year'
   }
 
 ]
 
+
+
 const daysView = ({ item }) => {
   return (
-    <TouchableOpacity  style={{gap:10}}>
+    <TouchableOpacity style={{ gap: 10 }}>
       <View style={{
         backgroundColor: '#003b13',
         borderRadius: 20,
         flexWrap: 'wrap',
-        marginEnd:10
+        marginEnd: 10
       }}>
         <Text style={{
           color: 'white',
@@ -51,6 +54,84 @@ const daysView = ({ item }) => {
         </Text>
       </View>
     </TouchableOpacity>
+  )
+}
+
+
+const StarRating = ({ rating }) => {
+  return (
+    <View style={{ flexDirection: 'row', marginVertical: 5 }}>
+      {[1, 2, 3, 4, 5].map((index) => (
+        <FontAwesome
+          key={index}
+          name={index <= rating ? "star" : "star-o"}
+          size={16}
+          color="#FFC107" // The gold color from your screenshot
+          style={{ marginRight: 3 }}
+        />
+      ))}
+    </View>
+  );
+};
+
+
+
+const reviews = [
+  {
+    id: '1',
+    productId: 'DD-2401-1234',
+    time: '14:30 - 15:15',
+    address: '123 Main St, Downtown',
+    rating: 5,
+    review: 'Excellent service, very professional'
+  },
+  {
+    id: '2',
+    productId: 'DD-2401-1233',
+    time: '13:15 - 14:00',
+    address: '456 park Ave, Uptown',
+    rating: 4,
+    review: 'Delivery was delayed but item was in a good condition'
+  },
+  {
+    id: '3',
+    productId: 'DD-2401-1232',
+    time: '1q:45 - 12:30',
+    address: '123 Main St, Downtown',
+    rating: 2,
+    review: 'Package damaged during delivery'
+  },
+]
+
+const reviewView = ({ item }) => {
+  return (
+
+    <View style={{
+      height: 200, width: 400,
+      borderWidth: 1, borderRadius: 10, padding: 20, gap: 8, marginTop: 10
+    }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold' }}>
+        {item.productId}
+      </Text>
+
+      <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+        <Ionicons name="time-outline" size={18} color="#0000009d" />
+        <Text style={{ fontSize: 18, color: '#0000009d' }}>
+          {item.time}
+        </Text>
+      </View>
+
+      <Text style={{ fontSize: 20, }}>
+        {item.address}
+      </Text>
+      <StarRating rating={item.rating} />
+      <Text style={{ fontSize: 20, }}>
+        {item.review}
+      </Text>
+
+
+    </View>
+
   )
 }
 
@@ -114,13 +195,27 @@ export default function Index() {
 
         </View>
 
-        <FlatList
-        data={days}
-        renderItem={daysView}
-        keyExtractor={item => item.id}
-        horizontal={true}
+        <View>
+          <FlatList
+            data={days}
+            renderItem={daysView}
+            keyExtractor={item => item.id}
 
-        />
+            horizontal={true}
+
+          />
+        </View>
+
+
+        <View style={{ flex: 1, alignSelf: 'stretch', alignItems: 'center' }}>
+
+          <FlatList
+            data={reviews}
+            renderItem={reviewView}
+            keyExtractor={item => item.id} />
+
+        </View>
+
       </SafeAreaView>
     </SafeAreaProvider>
   );
